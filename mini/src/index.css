@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+
+
+.rotate{
+    animation: rotate 1s  infinite ;
+}
+
+@keyframes rotate {
+    to{
+        transform: rotate(360deg);
+    }
+    from{
+        transform: rotate(0deg);
+    }
+}
