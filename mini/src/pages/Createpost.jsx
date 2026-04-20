@@ -7,12 +7,13 @@ function Createpost() {
   const navigate = useNavigate();
   let [delay, setDelay]=useState(false)
  async function handleSubmit(e){
-    e.preventDefault()
+    e.preventDefault();
     let formData=new FormData(e.target)
       axios.post('http://localhost:3000/create-post', formData)
       .then((res)=>{
         navigate('/feed')
         setDelay(false)
+        e.target.reset()
       })
       .catch((err)=>{
         console.log(err);
@@ -41,6 +42,7 @@ function Createpost() {
       type="file" 
       name="image" 
       accept="image/*" 
+      required
       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
     />
   </div>
@@ -71,8 +73,6 @@ function Createpost() {
   </button>
     )
   }
-
- 
 </form>
     </div>
   )
