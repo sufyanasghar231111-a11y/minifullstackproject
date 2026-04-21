@@ -8,13 +8,13 @@ function Feed() {
 
   ])
 
-  let [loading, setLoading]=useState({})
+  let [loading, setLoading] = useState({})
   useEffect(() => {
     async function fetchData() {
       try {
         let res = await axios.get('http://localhost:3000/post')
         setPost(res.data.post)
-        
+
       }
       catch (e) {
         console.log(e);
@@ -23,26 +23,26 @@ function Feed() {
     fetchData()
   }, [])
 
-    async function handleDelete(id) {
-      try {
-        let res = await axios.delete(`http://localhost:3000/delete-post/${id}`)
-        setTimeout(() => {
-          setPost(prev => prev.filter(elem => elem._id !==id))  
-          setLoading(prev => ({
+  async function handleDelete(id) {
+    try {
+      let res = await axios.delete(`http://localhost:3000/delete-post/${id}`)
+      setTimeout(() => {
+        setPost(prev => prev.filter(elem => elem._id !== id))
+        setLoading(prev => ({
           ...prev,
-          [id]:false
+          [id]: false
         }))
-        }, 1500);
+      }, 1500);
       setLoading(prev => ({
-          ...prev,
-          [id]:true
-        }))
-      }
-      catch (e) {
-        console.log(e);
-      }
+        ...prev,
+        [id]: true
+      }))
     }
-  
+    catch (e) {
+      console.log(e);
+    }
+  }
+
 
   const [color, setColor] = useState([])
   function handleColor(id) {
@@ -54,7 +54,7 @@ function Feed() {
   return (
     <div className="w-full min-h-screen bg-gray-100 p-6">
       {
-        post.length > 0  ? (
+        post.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {
               post.map((elem) => {
@@ -81,10 +81,10 @@ function Feed() {
                           Like
                         </button>
                         {
-                          loading[elem._id]? (
-                            <button disabled={loading[elem._id]} className={`bg-red-500 ${loading[elem._id]? 'opacity-60 cursor-not-allowed px-5':'opacity-100 cursor-pointer px-3'} rounded-full  py-0.5 text-white font-semibold cursor-pointer`}><RiLoader4Fill className='rotate w-4 h-4' /></button>
-                          ):(
-                            <button  onClick={() => { handleDelete( elem._id) }} className='bg-red-500 rounded-full px-3 py-0.5 text-sm text-white font-semibold cursor-pointer'>Delete</button>
+                          loading[elem._id] ? (
+                            <button disabled={loading[elem._id]} className={`bg-red-500 ${loading[elem._id] ? 'opacity-60 cursor-not-allowed px-5' : 'opacity-100 cursor-pointer px-3'} rounded-full  py-0.5 text-white font-semibold cursor-pointer`}><RiLoader4Fill className='rotate w-4 h-4' /></button>
+                          ) : (
+                            <button onClick={() => { handleDelete(elem._id) }} className='bg-red-500 rounded-full px-3 py-0.5 text-sm text-white font-semibold cursor-pointer'>Delete</button>
                           )
                         }
                       </div>
@@ -96,8 +96,8 @@ function Feed() {
           </div>
         ) : (
           <div className="flex justify-center items-center h-[70vh]">
-            <h1 className="text-xl font-semibold text-gray-500 animate-pulse">              
-                  <RiLoader4Fill className='rotate' />
+            <h1 className="text-xl font-semibold text-gray-500 animate-pulse">
+              <RiLoader4Fill className='rotate' />
             </h1>
           </div>
         )

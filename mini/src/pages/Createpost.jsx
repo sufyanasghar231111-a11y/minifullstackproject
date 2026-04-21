@@ -20,8 +20,7 @@ function Createpost() {
       })
       setDelay(true)
   }
-
-
+  
   useEffect(()=>{
     handleSubmit()
   },[])
